@@ -2,6 +2,7 @@
     "cSpell.words": [
         "abstra",
         "Abstra",
+        "Adagrad",
         "axvline",
         "bytree",
         "celerybeat",
@@ -32,6 +33,7 @@
         "mypy",
         "ncol",
         "nosetests",
+        "overfit",
         "oversampled",
         "pipenv",
         "Pipfile",
@@ -64,6 +66,7 @@
         "webassets",
         "xlabel",
         "xticklabels",
+        "xticks",
         "ylabel",
         "ylim"
     ]
