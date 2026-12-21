@@ -216,5 +216,39 @@ __marimo__/
 # Streamlit
 .streamlit/secrets.toml
 
-config.bat
-node_modules
+
+# LaTeX auxiliary files
+*.aux
+*.bbl
+*.bcf
+*.blg
+*.fdb_latexmk
+*.fls
+*.lof
+*.log
+*.lot
+*.out
+*.run.xml
+*.synctex.gz
+*.toc
+*.xdv
+*.nav
+*.snm
+*.vrb
+
+# LaTeX build output
+*.pdf
+
+# MiKTeX
+*.synctex(busy)
+
+# Temporary files
+*.tmp
+*.bak
+*.swp
+*.swo
+*~
+
+# VS Code
+.vscode/*
+!.vscode/settings.json
