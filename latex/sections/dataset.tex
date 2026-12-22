@@ -4,11 +4,18 @@
 \subsection{Dataset Description}
 The dataset used in this study is the \textbf{DiaBD: A Diabetes Dataset for Enhanced Risk Analysis and Research in Bangladesh} \cite{prama2025diabd}, a publicly available dataset available in the Mendeley Data repository.
 
-It contains 5,288 patient records collected for diabetes-related research and risk analysis. It has 14 columns of data, including Age, Gender, Pulse Rate, Systolic BP, Diastolic BP, Glucose, Height, Weight, BMI, Family Diabetes, Hypertensive, Family Hypertension, Cardiac Disease, stroke, and Diabetic. Here `Diabetic` is the target variable, which indicates whether a patient has diabetes or not. The dataset is imbalanced, with 4,946 non-diabetic and 342 diabetic patients.'
+It contains 5,288 patient records collected for diabetes-related research and risk analysis. It has 15 columns of data, including Age, Gender, Pulse Rate, Systolic BP, Diastolic BP, Glucose, Height, Weight, BMI, Family Diabetes, Hypertensive, Family Hypertension, Cardiac Disease, stroke, and Diabetic. Here `Diabetic` is the target variable, which indicates whether a patient has diabetes or not. The dataset is imbalanced, with 4,946 non-diabetic and 342 diabetic patients.'
 
 \subsection{Dataset Characteristics}
-There are 5,288 records and 14 characteristics in the collection. It includes anthropometric traits, clinical measurements, demographic data, and variables connected to medical history. There are six categorical features and eight continuous features in the dataset. Age, pulse rate, systolic and diastolic blood pressure, glucose, height, weight, and BMI are the constant features. Gender, family diabetes, hypertension, family hypertension, heart disease, and stroke are the categorical characteristics. Diabetes is the target variable. It doesn't contain any empty or duplicate records.
+There are 5,288 records and 15 characteristics in the collection. It includes anthropometric traits, clinical measurements, demographic data, and variables connected to medical history. There are six categorical features and eight continuous features in the dataset. Age, pulse rate, systolic and diastolic blood pressure, glucose, height, weight, and BMI are the constant features. Gender, family diabetes, hypertension, family hypertension, heart disease, and stroke are the categorical characteristics. Diabetes is the target variable. It doesn't contain any empty or duplicate records.
 
+
+\subsection{Dataset Cleaning}
+The dataset was relatively clean and required minimal preprocessing, as it contained no missing or duplicate records. Initially, the Interquartile Range (IQR) method was applied to identify potential outliers in the numerical features. Upon further examination, some of these values were found to be biologically or logically implausible and were addressed using domain-based thresholds.
+
+For the \textit{pulse rate} feature, the minimum recorded value was 5, which is biologically implausible. Therefore, records with pulse rates below 30 were removed, resulting in the exclusion of 3 rows. The \textit{BMI} feature contained extreme values ranging from 1.22 to 574, likely resulting from incorrectly entered height and weight measurements. To address these anomalies, records with BMI values below 12 or above 50 were excluded, removing 6 rows. Similarly, the \textit{glucose} feature contained values ranging from 0 to 0.9, which were considered invalid. Consequently, records with glucose values below 1 were removed, accounting for another 18 rows.
+
+Overall, 27 records were removed during the cleaning process. Additionally, the \textit{height} and \textit{weight} features were excluded because the derived \textit{BMI} feature was already available in the dataset. Following these preprocessing steps, the final dataset consisted of \textbf{5,261 records and 13 features}.
 
 
 
