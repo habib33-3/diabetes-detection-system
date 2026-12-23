@@ -1,0 +1,55 @@
+
+{
+  "latex-workshop.latex.recipes": [
+    {
+      "name": "PDFLaTeX (Default)",
+      "tools": [
+        "pdflatex",
+        "pdflatex"
+      ]
+    },
+    {
+      "name": "PDFLaTeX + BibTeX",
+      "tools": [
+        "pdflatex",
+        "bibtex",
+        "pdflatex",
+        "pdflatex"
+      ]
+    }
+  ],
+  "latex-workshop.latex.recipe.default": "PDFLaTeX + BibTeX",
+  "latex-workshop.latex.tools": [
+    {
+      "name": "pdflatex",
+      "command": "pdflatex",
+      "args": [
+        "-synctex=1",
+        "-interaction=nonstopmode",
+        "-file-line-error",
+        "%DOC%"
+      ]
+    },
+    {
+      "name": "bibtex",
+      "command": "bibtex",
+      "args": [
+        "%DOCFILE%"
+      ]
+    }
+  ],
+  "latex-workshop.latex.autoBuild.run": "onSave",
+  "latex-workshop.view.pdf.viewer": "tab",
+  "latex-workshop.latex.outDir": "%DIR%",
+  "cSpell.words": [
+    "Adagrad",
+    "cgwxs",
+    "diabd",
+    "Interquartile",
+    "prama",
+    "Prama",
+    "Tabia",
+    "Tanzin",
+    "undersampling"
+  ]
+}

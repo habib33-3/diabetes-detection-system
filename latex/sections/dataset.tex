@@ -1,0 +1,29 @@
+
+\section{Dataset and Preprocessing}
+
+\subsection{Dataset Description}
+
+The dataset used in this study is the \textbf{DiaBD: A Diabetes Dataset for Enhanced Risk Analysis and Research in Bangladesh} \cite{prama2025diabd}, a publicly available dataset obtained from the Mendeley Data repository.
+
+The dataset contains 5,288 patient records and 15 attributes collected for diabetes-related research and risk analysis. These attributes include Age, Gender, Pulse Rate, Systolic BP, Diastolic BP, Glucose, Height, Weight, BMI, Family Diabetes, Hypertensive, Family Hypertension, Cardiac Disease, Stroke, and Diabetic. Among these attributes, \textit{Diabetic} is the target variable, indicating whether a patient has diabetes. The dataset exhibits class imbalance, consisting of 4,946 non-diabetic records and 342 diabetic records.
+
+\subsection{Dataset Characteristics}
+
+Anthropometric measurements, clinical indicators, medical history-related characteristics, and demographic data are all included in the dataset. \\
+Six of the fourteen independent variables are categorical, while eight are continuous.\\
+Age, pulse rate, systolic and diastolic blood pressure, glucose, height, weight, and BMI are among the constant features.\\
+Gender, family diabetes, hypertension, family hypertension, heart disease, and stroke are among the categorical characteristics. Diabetes is the target variable.
+
+The dataset has no duplicate records or missing values, according to a preliminary analysis.
+
+\subsection{Dataset Cleaning}
+
+The dataset was relatively clean and required minimal preprocessing. Initially, the Interquartile Range (IQR) method was applied to identify potential outliers in the numerical features. However, further examination revealed that some values were biologically or logically implausible. Therefore, domain-based thresholds were applied to address these anomalies.
+
+For the \textit{Pulse Rate} feature, the minimum recorded value was 5, which is biologically implausible. Consequently, records with pulse rates below 30 were removed, resulting in the exclusion of 3 records. The \textit{BMI} feature contained extreme values ranging from 1.22 to 574, suggesting potential errors in the recorded height and weight measurements. To address these anomalies, records with BMI values below 12 or above 50 were excluded, removing 6 records. Similarly, the \textit{Glucose} feature contained values ranging from 0 to 0.9, which were considered invalid. Therefore, records with glucose values below 1 were removed, accounting for another 18 records.
+
+Overall, 27 records were removed during the cleaning process. Additionally, the \textit{Height} and \textit{Weight} features were excluded because the derived \textit{BMI} feature was already available in the dataset. Following these preprocessing steps, the final dataset consisted of \textbf{5,261 records and 13 attributes}.
+
+
+\subsection{Dataset Preparation}
+We trained models using eight approaches represented by eight training notebooks. Most approaches use a stratified 80/20 train-test split with a random state of 42. From the resulting 80\% training pool, 15\% is reserved as a stratified validation set, producing 3,576 training, 632 validation, and 1,053 test samples. This validation split is used in the XGBoost and ANN notebooks. Logistic Regression uses stratified 5-fold cross-validation rather than a separate 15\% validation split. Encoding and scaling are performed on the training set and then applied to the validation and test sets. The training set is used to fit the scaler and encoder, which are then applied to the validation and test sets. This ensures that the validation and test sets remain unseen during training, preventing data leakage.

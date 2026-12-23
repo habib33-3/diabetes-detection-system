@@ -1,0 +1,23 @@
+\section{Methodology}
+\subsection{Overview}
+
+Eight training approaches were investigated across three model families: Logistic Regression, XGBoost, and Artificial Neural Networks (ANN). Random Forest was excluded because it was not implemented in the available notebooks or experimental results. The experiments covered the following configurations:
+
+\begin{enumerate}
+    \item Logistic Regression models with and without SMOTE, evaluated using nested stratified 5-fold cross-validation.
+    \item XGBoost models trained under baseline, random oversampling, random undersampling, and SMOTE configurations.
+    \item A baseline ANN trained using standard binary cross-entropy loss.
+    \item ANN class-imbalance experiments involving baseline training, SMOTE, random oversampling, and random undersampling.
+    \item ANN training with random oversampling combined with weighted binary cross-entropy loss.
+    \item ANN optimizer comparisons involving Adam, AdamW, SGD with momentum, RMSprop, and Adagrad.
+    \item ANN experiments investigating different learning-rate and momentum settings for SGD.
+    \item XGBoost hyperparameter optimization using randomized search and focused grid search, alongside comparisons of class weighting and sampling strategies.
+\end{enumerate}
+
+A consistent preprocessing strategy was followed across the experiments. Categorical variables were transformed using one-hot encoding, while continuous variables were standardized. Preprocessing transformations were fitted exclusively on training data to prevent information leakage.
+
+For XGBoost and ANN experiments, the dataset was divided using a stratified 80:20 train-test split. Subsequently, 15\% of the training portion was allocated for validation. Logistic Regression followed a different evaluation strategy, employing stratified 5-fold cross-validation within the 80\% training portion while retaining a separate 20\% test set. Fixed random seeds were used for its grid search and outer cross-validation procedures.
+
+The training data were used for model fitting and class resampling, whereas validation data and cross-validation folds supported model selection, threshold optimization, and hyperparameter tuning. The test set remained untouched throughout these processes and was reserved exclusively for final performance evaluation.
+
+To investigate the impact of class imbalance, several balancing strategies were examined, including SMOTE, random oversampling, random undersampling, class weighting, and XGBoost's \texttt{scale\_pos\_weight} parameter. Resampling was restricted to training data or individual training folds to avoid data leakage. Model performance was assessed using accuracy, precision, recall, F1-score, balanced accuracy where available, ROC-AUC, and PR-AUC.
