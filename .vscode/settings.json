@@ -42,12 +42,14 @@
   "latex-workshop.view.pdf.viewer": "tab",
   "latex-workshop.latex.outDir": "%DIR%",
   "cSpell.words": [
+    "Adagrad",
     "cgwxs",
     "diabd",
     "Interquartile",
     "prama",
     "Prama",
     "Tabia",
-    "Tanzin"
+    "Tanzin",
+    "undersampling"
   ]
 }
